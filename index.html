@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heitor Jeremias — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #06060f;
+      --bg2:         #0a0a1a;
+      --bg-card:     #0e0e22;
+      --bg-card-h:   #131330;
+      --cyan:        #00d9ff;
+      --amber:       #ffb347;
+      --cyan-dim:    rgba(0, 217, 255, 0.12);
+      --amber-dim:   rgba(255, 179, 71, 0.10);
+      --cyan-glow:   rgba(0, 217, 255, 0.22);
+      --t1:          #eeeef8;
+      --t2:          #7878a8;
+      --t3:          #40405a;
+      --border:      rgba(0, 217, 255, 0.11);
+      --border-h:    rgba(0, 217, 255, 0.32);
+      --ff-d:        'Syne', sans-serif;
+      --ff-m:        'JetBrains Mono', monospace;
+      --ff-b:        'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--t1);
+      font-family: var(--ff-b);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+    /* ── Background orbs + grid ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 8%,  rgba(0,217,255,.065) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 70% at 88% 92%, rgba(255,179,71,.05)  0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 70% 30%, rgba(0,217,255,.03)   0%, transparent 55%);
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(0,217,255,.065) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    /* ─────────────── NAV ─────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.1rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      background: rgba(6,6,15,.82);
+      border-bottom: 1px solid var(--border);
+      transition: padding .3s, background .3s;
+    }
+    nav.scrolled { padding: .72rem 3rem; background: rgba(6,6,15,.96); }
+
+    .nav-logo {
+      font-family: var(--ff-d); font-size: 1.05rem; font-weight: 800;
+      letter-spacing: .06em; color: var(--t1); text-decoration: none;
+    }
+    .nav-logo span { color: var(--cyan); }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-family: var(--ff-m); font-size: .68rem; letter-spacing: .13em;
+      text-transform: uppercase; color: var(--t2); text-decoration: none;
+      position: relative; transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px; background: var(--cyan); transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .lang-switch {
+      display: flex; align-items: center; gap: .15rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 4px; padding: .18rem; margin-left: 2rem;
+    }
+    .lang-btn {
+      font-family: var(--ff-m); font-size: .68rem; font-weight: 500;
+      letter-spacing: .1em; padding: .28rem .6rem;
+      border: none; background: transparent; color: var(--t2);
+      cursor: pointer; border-radius: 3px; transition: all .2s;
+    }
+    .lang-btn.active { background: var(--cyan); color: var(--bg); }
+    .lang-btn:not(.active):hover { color: var(--t1); }
+
+    /* ─────────────── SHARED ─────────────── */
+    section { position: relative; z-index: 1; padding: 8rem 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+
+    .s-label {
+      font-family: var(--ff-m); font-size: .66rem; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: .4rem;
+      opacity: 0; transform: translateY(14px); transition: all .5s;
+    }
+    .s-title {
+      font-family: var(--ff-d); font-size: clamp(2rem,4.5vw,3.2rem);
+      font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
+      margin-bottom: 3.5rem;
+      opacity: 0; transform: translateY(18px); transition: all .6s .1s;
+    }
+    .s-title .ac { color: var(--cyan); }
+    .reveal .s-label, .reveal .s-title { opacity: 1; transform: translateY(0); }
+
+    /* ─────────────── HERO ─────────────── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 0; overflow: hidden;
+    }
+    .hero-inner { padding-top: 5rem; }
+
+    .hero-greeting {
+      font-family: var(--ff-m); font-size: .82rem; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: .9rem;
+      opacity: 0; animation: fadeUp .6s ease .2s forwards;
+    }
+    .hero-name {
+      font-family: var(--ff-d); font-size: clamp(3.8rem,11vw,8.5rem);
+      font-weight: 800; letter-spacing: -.03em; line-height: .9;
+      margin-bottom: 1.4rem;
+      opacity: 0; animation: fadeUp .7s ease .35s forwards;
+    }
+    .hero-name .first { display: block; color: var(--t1); }
+    .hero-name .last {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--cyan);
+      text-shadow: 0 0 60px rgba(0,217,255,.18);
+    }
+    .hero-role {
+      font-family: var(--ff-d); font-size: clamp(.95rem,2.2vw,1.35rem);
+      font-weight: 600; color: var(--t2); letter-spacing: .02em;
+      margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp .7s ease .5s forwards;
+    }
+    .hero-role .hi { color: var(--t1); }
+
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 1.6rem; margin-bottom: 2.8rem;
+      opacity: 0; animation: fadeUp .7s ease .65s forwards;
+    }
+    .hero-meta-item {
+      font-family: var(--ff-m); font-size: .74rem; color: var(--t3);
+      letter-spacing: .06em; display: flex; align-items: center; gap: .5rem;
+    }
+    .hero-meta-item::before {
+      content: ''; width: 5px; height: 5px;
+      background: var(--cyan); border-radius: 50%; flex-shrink: 0;
+    }
+
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: .9rem;
+      opacity: 0; animation: fadeUp .7s ease .8s forwards;
+    }
+    .btn-p {
+      font-family: var(--ff-m); font-size: .74rem; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      text-decoration: none; padding: .82rem 1.9rem;
+      background: var(--cyan); color: var(--bg);
+      border: none; border-radius: 3px; cursor: pointer;
+      transition: all .2s; display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-p:hover {
+      background: #33e5ff; transform: translateY(-2px);
+      box-shadow: 0 8px 28px var(--cyan-glow);
+    }
+    .btn-s {
+      font-family: var(--ff-m); font-size: .74rem; font-weight: 400;
+      letter-spacing: .14em; text-transform: uppercase;
+      text-decoration: none; padding: .82rem 1.9rem;
+      background: transparent; color: var(--cyan);
+      border: 1px solid var(--border-h); border-radius: 3px;
+      cursor: pointer; transition: all .2s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-s:hover { background: var(--cyan-dim); transform: translateY(-2px); }
+
+    .hero-aside {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .9rem;
+      opacity: 0; animation: fadeIn 1s ease 1.3s forwards;
+    }
+    .hero-aside-txt {
+      font-family: var(--ff-m); font-size: .58rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--t3); writing-mode: vertical-rl;
+    }
+    .hero-aside-bar {
+      width: 1px; height: 90px;
+      background: linear-gradient(to bottom, transparent, var(--cyan), transparent);
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      opacity: 0; animation: fadeIn 1s ease 1.6s forwards;
+    }
+    .scroll-hint span {
+      font-family: var(--ff-m); font-size: .58rem;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--t3);
+    }
+    .scroll-mouse {
+      width: 22px; height: 34px;
+      border: 1px solid var(--t3); border-radius: 11px;
+      display: flex; justify-content: center; padding-top: 5px;
+    }
+    .scroll-wheel {
+      width: 3px; height: 7px;
+      background: var(--cyan); border-radius: 2px;
+      animation: wheel 2s ease infinite;
+    }
+    @keyframes wheel {
+      0%   { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(11px); }
+    }
+
+    /* ─────────────── ABOUT ─────────────── */
+    #about {
+      background: var(--bg2);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 5rem; align-items: start;
+    }
+    .about-stats { display: flex; flex-direction: column; gap: 2rem; margin-top: 2.5rem; }
+    .stat-item { border-left: 2px solid var(--cyan); padding-left: 1.4rem; }
+    .stat-val {
+      font-family: var(--ff-d); font-size: 2.8rem; font-weight: 800;
+      color: var(--cyan); line-height: 1;
+    }
+    .stat-lbl {
+      font-family: var(--ff-m); font-size: .68rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--t3); margin-top: .3rem;
+    }
+    .about-body p {
+      font-size: 1rem; line-height: 1.85; color: var(--t2); margin-bottom: 1.4rem;
+    }
+    .about-body p strong { color: var(--t1); font-weight: 500; }
+    .soft-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem; }
+    .soft-tag {
+      font-family: var(--ff-m); font-size: .68rem; letter-spacing: .08em;
+      padding: .36rem .85rem; border: 1px solid var(--border); border-radius: 2px;
+      color: var(--t2); transition: all .2s; cursor: default;
+    }
+    .soft-tag:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-dim); }
+
+    /* ─────────────── EXPERIENCE ─────────────── */
+    .tl { position: relative; }
+    .tl-line {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, var(--cyan) 0%, transparent 100%);
+    }
+    .job {
+      padding-left: 3rem; padding-bottom: 3.8rem; position: relative;
+      opacity: 0; transform: translateX(-18px); transition: all .55s;
+    }
+    .job.visible { opacity: 1; transform: translateX(0); }
+    .job::before {
+      content: ''; position: absolute; left: -5px; top: 6px;
+      width: 11px; height: 11px;
+      border: 2px solid var(--cyan); background: var(--bg);
+      border-radius: 50%;
+    }
+    .job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .4rem; }
+    .job-co { font-family: var(--ff-d); font-size: 1.25rem; font-weight: 700; color: var(--t1); }
+    .job-per { font-family: var(--ff-m); font-size: .68rem; letter-spacing: .1em; color: var(--amber); white-space: nowrap; padding-top: .15rem; }
+    .job-role { font-family: var(--ff-m); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1.1rem; }
+    .job-ul { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .job-ul li { font-size: .9rem; color: var(--t2); padding-left: 1.1rem; position: relative; }
+    .job-ul li::before { content: '›'; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+
+    /* ─────────────── SKILLS ─────────────── */
+    #skills {
+      background: var(--bg2);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+    .sk-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+      padding: 1.8rem; transition: all .3s;
+      opacity: 0; transform: translateY(18px);
+    }
+    .sk-card.visible { opacity: 1; transform: translateY(0); }
+    .sk-card:hover {
+      border-color: var(--border-h); background: var(--bg-card-h);
+      transform: translateY(-3px); box-shadow: 0 10px 35px rgba(0,217,255,.06);
+    }
+    .sk-title {
+      font-family: var(--ff-m); font-size: .68rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 1.1rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .sk-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .sk-tags { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .sk-tag {
+      font-family: var(--ff-m); font-size: .72rem; letter-spacing: .05em;
+      padding: .32rem .75rem; background: var(--cyan-dim);
+      border: 1px solid rgba(0,217,255,.18); border-radius: 3px; color: var(--cyan);
+      transition: background .2s;
+    }
+    .sk-tag:hover { background: rgba(0,217,255,.22); }
+
+    /* ─────────────── EDUCATION ─────────────── */
+    .edu-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.4rem; margin-bottom: 3.5rem; }
+    .edu-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+      padding: 1.8rem; transition: all .3s;
+      opacity: 0; transform: translateY(18px);
+    }
+    .edu-card.visible { opacity: 1; transform: translateY(0); }
+    .edu-card:hover { border-color: var(--border-h); transform: translateY(-3px); }
+    .edu-type { font-family: var(--ff-m); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); margin-bottom: .7rem; }
+    .edu-deg { font-family: var(--ff-d); font-size: 1.05rem; font-weight: 700; color: var(--t1); margin-bottom: .45rem; line-height: 1.3; }
+    .edu-inst { font-size: .86rem; color: var(--t2); margin-bottom: .4rem; }
+    .edu-per { font-family: var(--ff-m); font-size: .68rem; color: var(--amber); letter-spacing: .08em; }
+
+    .mini-title {
+      font-family: var(--ff-m); font-size: .66rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 1.3rem;
+    }
+    .cert-list { display: flex; flex-direction: column; gap: .9rem; }
+    .cert-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.1rem 1.4rem; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 7px; transition: border-color .3s;
+    }
+    .cert-item:hover { border-color: var(--border-h); }
+    .cert-dot { width: 7px; height: 7px; background: var(--amber); border-radius: 50%; flex-shrink: 0; margin-top: .38rem; }
+    .cert-name { font-family: var(--ff-d); font-size: .92rem; font-weight: 600; color: var(--t1); }
+    .cert-per { font-family: var(--ff-m); font-size: .66rem; color: var(--t3); margin-top: .18rem; letter-spacing: .08em; }
+
+    .extra-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+    .lang-list { display: flex; flex-direction: column; gap: .9rem; }
+    .lang-item { display: flex; justify-content: space-between; align-items: center; padding-bottom: .9rem; border-bottom: 1px solid var(--border); }
+    .lang-name { font-family: var(--ff-d); font-size: .95rem; font-weight: 600; color: var(--t1); }
+    .lang-lv { font-family: var(--ff-m); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+
+    .profile-box {
+      padding: 1.5rem; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 7px;
+    }
+    .profile-box p { font-family: var(--ff-m); font-size: .76rem; color: var(--t2); line-height: 1.85; }
+
+    /* ─────────────── CONTACT ─────────────── */
+    #contact { background: var(--bg2); border-top: 1px solid var(--border); text-align: center; }
+    .contact-headline {
+      font-family: var(--ff-d); font-size: clamp(2.2rem,5vw,4.2rem);
+      font-weight: 800; letter-spacing: -.025em; color: var(--t1); margin-bottom: 1rem;
+    }
+    .contact-sub { font-size: .98rem; color: var(--t2); max-width: 460px; margin: 0 auto 2.8rem; }
+    .contact-cards {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-bottom: 5rem;
+    }
+    .c-card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: .3rem;
+      text-decoration: none; padding: 1.2rem 1.8rem;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px;
+      transition: all .3s; min-width: 220px;
+    }
+    .c-card:hover {
+      border-color: var(--cyan); background: var(--cyan-dim);
+      transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,217,255,.09);
+    }
+    .c-lbl { font-family: var(--ff-m); font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--t3); }
+    .c-val { font-family: var(--ff-m); font-size: .8rem; color: var(--cyan); }
+
+    /* ─────────────── FOOTER ─────────────── */
+    footer {
+      padding: 1.8rem; text-align: center; position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+    }
+    footer p { font-family: var(--ff-m); font-size: .64rem; letter-spacing: .1em; color: var(--t3); }
+
+    /* ─────────────── ANIMATIONS ─────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    .lang-fade { animation: lf .3s ease; }
+    @keyframes lf { 0% { opacity: .3; } 100% { opacity: 1; } }
+
+    /* ─────────────── RESPONSIVE ─────────────── */
+    @media (max-width: 820px) {
+      nav { padding: .9rem 1.5rem; }
+      nav.scrolled { padding: .6rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid, .extra-row { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+      .hero-aside, .scroll-hint { display: none; }
+      section { padding: 5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║             NAV                  ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">HJ<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about"      data-i18n="nav_about">About</a></li>
+    <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+    <li><a href="#skills"     data-i18n="nav_skills">Skills</a></li>
+    <li><a href="#education"  data-i18n="nav_edu">Education</a></li>
+    <li><a href="#contact"    data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn"        onclick="setLang('pt')">PT</button>
+  </div>
+</nav>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║             HERO                 ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="hero">
+  <div class="container hero-inner">
+    <p class="hero-greeting" data-i18n="hero_hi">Hello, I'm</p>
+    <h1 class="hero-name">
+      <span class="first">HEITOR</span>
+      <span class="last">JEREMIAS</span>
+    </h1>
+    <p class="hero-role">
+      <span class="hi" data-i18n="hero_r1">Support Engineer</span>
+      <span style="color:var(--t3)"> &amp; </span>
+      <span data-i18n="hero_r2">Software Developer</span>
+    </p>
+    <div class="hero-meta">
+      <span class="hero-meta-item">Recife, Pernambuco</span>
+      <span class="hero-meta-item">heitor.jeremias@outlook.com</span>
+      <span class="hero-meta-item">+55 81 99525-2323</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-p" data-i18n="hero_cta1">View Experience</a>
+      <a href="#contact"    class="btn-s" data-i18n="hero_cta2">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-aside">
+    <span class="hero-aside-txt">Scroll</span>
+    <div class="hero-aside-bar"></div>
+  </div>
+  <div class="scroll-hint">
+    <span data-i18n="scroll">scroll</span>
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║             ABOUT                ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div>
+        <p class="s-label" data-i18n="ab_lbl">01 — About</p>
+        <h2 class="s-title" id="ab-title">Who I <span class="ac">Am</span></h2>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-val">3+</div>
+            <div class="stat-lbl" data-i18n="st_yrs">Years of Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">4</div>
+            <div class="stat-lbl" data-i18n="st_cos">Companies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">C1</div>
+            <div class="stat-lbl" data-i18n="st_eng">English Level</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-body">
+        <p data-i18n="ab_p1">Support Engineer and Software Developer with a strong background in complex problem-solving (Troubleshooting), data analysis, and system optimization. Proven expertise in diagnosing issues in database environments (Oracle, PostgreSQL, MySQL) and developing automation tools to enhance operational efficiency.</p>
+        <p data-i18n="ab_p2">Dedicated to delivering high-quality technical support, managing infrastructure optimizations, and engineering robust software solutions. Linux power user (CachyOS/Arch) with deep expertise in system-level configurations and hardware optimization.</p>
+        <div class="soft-tags">
+          <span class="soft-tag" data-i18n="sk_comm">Effective Communication</span>
+          <span class="soft-tag" data-i18n="sk_anal">Analytical Thinking</span>
+          <span class="soft-tag" data-i18n="sk_prob">Problem-Solving</span>
+          <span class="soft-tag" data-i18n="sk_team">Teamwork</span>
+          <span class="soft-tag" data-i18n="sk_pro">Proactivity</span>
+          <span class="soft-tag" data-i18n="sk_det">Attention to Detail</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║          EXPERIENCE              ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="experience">
+  <div class="container">
+    <p class="s-label" data-i18n="ex_lbl">02 — Experience</p>
+    <h2 class="s-title" id="ex-title">Work <span class="ac">History</span></h2>
+
+    <div class="tl">
+      <div class="tl-line"></div>
+
+      <!-- Liferay -->
+      <div class="job">
+        <div class="job-head">
+          <span class="job-co">Liferay</span>
+          <span class="job-per" data-i18n="j1_per">Jan 2025 – Present</span>
+        </div>
+        <div class="job-role" data-i18n="j1_role">Support Engineer</div>
+        <ul class="job-ul">
+          <li data-i18n="j1_b1">Engineered diagnostics for complex system behaviors through extensive log analysis and error simulation within Docker environments.</li>
+          <li data-i18n="j1_b2">Managed and deployed database dumps (Oracle/PostgreSQL) for Level 2 troubleshooting and diagnostics.</li>
+          <li data-i18n="j1_b3">Collaborated with global engineering teams for bug validation, testing potential fixes, and implementing solutions in Liferay DXP.</li>
+        </ul>
+      </div>
+
+      <!-- Moonlight -->
+      <div class="job">
+        <div class="job-head">
+          <span class="job-co">Moonlight Project</span>
+          <span class="job-per" data-i18n="j2_per">Nov 2025 – Present</span>
+        </div>
+        <div class="job-role" data-i18n="j2_role">Lead Software Developer</div>
+        <ul class="job-ul">
+          <li data-i18n="j2_b1">Engineered a multi-instance orchestrator (SaaS) utilizing Python and CustomTkinter to streamline and automate operations.</li>
+          <li data-i18n="j2_b2">Integrated browser extensions for seamless data synchronization and leveraged low-level APIs for advanced automation tasks.</li>
+        </ul>
+      </div>
+
+      <!-- HeitaTI -->
+      <div class="job">
+        <div class="job-head">
+          <span class="job-co">HeitaTI</span>
+          <span class="job-per" data-i18n="j3_per">Feb 2026 – Present</span>
+        </div>
+        <div class="job-role" data-i18n="j3_role">Technical Founder</div>
+        <ul class="job-ul">
+          <li data-i18n="j3_b1">Provided specialized technical consulting focused on high-performance hardware, operating system optimization, and comprehensive systems maintenance in Recife.</li>
+          <li data-i18n="j3_b2">Optimized custom setups to maximize performance using advanced BIOS and OS-level configurations.</li>
+        </ul>
+      </div>
+
+      <!-- Desk Manager -->
+      <div class="job">
+        <div class="job-head">
+          <span class="job-co">Desk Manager</span>
+          <span class="job-per" data-i18n="j4_per">May 2023 – Oct 2024</span>
+        </div>
+        <div class="job-role" data-i18n="j4_role">Customer Support Analyst</div>
+        <ul class="job-ul">
+          <li data-i18n="j4_b1">Delivered direct technical support to clients, effectively addressing inquiries and resolving issues related to the Desk Manager System.</li>
+          <li data-i18n="j4_b2">Authored and maintained comprehensive documentation and user manuals for the Knowledge Base, enhancing self-service resolution efficiency.</li>
+          <li data-i18n="j4_b3">Coordinated with development teams to track and update technical tickets, improving issue resolution efficiency.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║             SKILLS               ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="skills">
+  <div class="container">
+    <p class="s-label" data-i18n="sk_lbl">03 — Skills</p>
+    <h2 class="s-title" id="sk-title">Technical <span class="ac">Arsenal</span></h2>
+
+    <div class="skills-grid">
+      <div class="sk-card">
+        <div class="sk-title" data-i18n="sk_langs">Languages</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Python 3.11+</span>
+          <span class="sk-tag">Java</span>
+          <span class="sk-tag">SQL</span>
+          <span class="sk-tag">Luau</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-title" data-i18n="sk_fw">Frameworks &amp; Tools</div>
+        <div class="sk-tags">
+          <span class="sk-tag">CustomTkinter</span>
+          <span class="sk-tag">Windows APIs</span>
+          <span class="sk-tag">Docker</span>
+          <span class="sk-tag">Git</span>
+          <span class="sk-tag">Selenium</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-title" data-i18n="sk_infra">Infrastructure &amp; Cloud</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Linux / CachyOS</span>
+          <span class="sk-tag">Oracle Cloud (OCI)</span>
+          <span class="sk-tag">FRP Tunneling</span>
+          <span class="sk-tag">BIOS / XMP / PBO</span>
+        </div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-title" data-i18n="sk_db">Databases</div>
+        <div class="sk-tags">
+          <span class="sk-tag">MySQL</span>
+          <span class="sk-tag">Oracle DB</span>
+          <span class="sk-tag">PostgreSQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║         EDUCATION / CERTS        ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="education">
+  <div class="container">
+    <p class="s-label" data-i18n="ed_lbl">04 — Education &amp; Certs</p>
+    <h2 class="s-title" id="ed-title">Academic <span class="ac">Background</span></h2>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-type" data-i18n="ed_higher">Higher Education</div>
+        <div class="edu-deg" data-i18n="ed1_deg">ASc in Systems Analysis and Development</div>
+        <div class="edu-inst">FICR — Faculdade Católica Imaculada Conceição do Recife</div>
+        <div class="edu-per" data-i18n="ed1_per">Expected: May 2027</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-type" data-i18n="ed_hs">Secondary Education</div>
+        <div class="edu-deg" data-i18n="ed2_deg">High School</div>
+        <div class="edu-inst">EREM Ministro Jarbas Passarinho, Camaragibe, PE</div>
+        <div class="edu-per" data-i18n="ed2_per">Completed: April 2021</div>
+      </div>
+    </div>
+
+    <div class="mini-title" data-i18n="cert_t">Certifications</div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name" data-i18n="c1_n">CDD 4.0 — Instituto Aliança (Java &amp; Python focus)</div>
+          <div class="cert-per" data-i18n="c1_p">May 2022 – Dec 2022</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-dot"></div>
+        <div>
+          <div class="cert-name" data-i18n="c2_n">Java, Python &amp; SQL — ADM &amp; TEC</div>
+          <div class="cert-per" data-i18n="c2_p">May 2022 – Dec 2022</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="extra-row">
+      <div>
+        <div class="mini-title" data-i18n="lang_t">Languages</div>
+        <div class="lang-list">
+          <div class="lang-item">
+            <span class="lang-name" data-i18n="l_pt">Portuguese</span>
+            <span class="lang-lv"   data-i18n="l_pt_lv">Native</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name" data-i18n="l_en">English</span>
+            <span class="lang-lv"   data-i18n="l_en_lv">Advanced (C1)</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name" data-i18n="l_es">Spanish</span>
+            <span class="lang-lv"   data-i18n="l_es_lv">Basic</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mini-title" data-i18n="prof_t">Profile</div>
+        <div class="profile-box">
+          <p data-i18n="prof_p">Linux power user (CachyOS/Arch), passionate about system optimization, database performance, and building automation tools. Currently pursuing a degree in Systems Analysis and Development while working as Support Engineer at Liferay.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║            CONTACT               ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="contact">
+  <div class="container">
+    <h2 class="contact-headline" data-i18n="ct_title">Let's Connect</h2>
+    <p class="contact-sub" data-i18n="ct_sub">Open to new opportunities, collaborations, and technical conversations.</p>
+    <div class="contact-cards">
+      <a href="mailto:heitor.jeremias@outlook.com" class="c-card">
+        <span class="c-lbl" data-i18n="ct_email">Email</span>
+        <span class="c-val">heitor.jeremias@outlook.com</span>
+      </a>
+      <a href="https://linkedin.com/in/heitor-jeremias" target="_blank" rel="noopener" class="c-card">
+        <span class="c-lbl">LinkedIn</span>
+        <span class="c-val">linkedin.com/in/heitor-jeremias</span>
+      </a>
+      <a href="tel:+5581995252323" class="c-card">
+        <span class="c-lbl" data-i18n="ct_phone">Phone</span>
+        <span class="c-val">+55 81 99525-2323</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Heitor Jeremias — <span data-i18n="ft">Designed &amp; built with precision</span></p>
+</footer>
+
+<!-- ══════════════════════════════════════ -->
+<!--              SCRIPTS                   -->
+<!-- ══════════════════════════════════════ -->
+<script>
+  /* ── i18n data ── */
+  const T = {
+    en: {
+      nav_about:'About', nav_exp:'Experience', nav_skills:'Skills', nav_edu:'Education', nav_contact:'Contact',
+      hero_hi:"Hello, I'm", hero_r1:'Support Engineer', hero_r2:'Software Developer',
+      hero_cta1:'View Experience', hero_cta2:'Get In Touch', scroll:'scroll',
+      ab_lbl:'01 — About',
+      ab_title:'Who I <span class="ac">Am</span>',
+      st_yrs:'Years of Experience', st_cos:'Companies', st_eng:'English Level',
+      ab_p1:'Support Engineer and Software Developer with a strong background in complex problem-solving (Troubleshooting), data analysis, and system optimization. Proven expertise in diagnosing issues in database environments (Oracle, PostgreSQL, MySQL) and developing automation tools to enhance operational efficiency.',
+      ab_p2:'Dedicated to delivering high-quality technical support, managing infrastructure optimizations, and engineering robust software solutions. Linux power user (CachyOS/Arch) with deep expertise in system-level configurations and hardware optimization.',
+      sk_comm:'Effective Communication', sk_anal:'Analytical Thinking', sk_prob:'Problem-Solving',
+      sk_team:'Teamwork', sk_pro:'Proactivity', sk_det:'Attention to Detail',
+      ex_lbl:'02 — Experience',
+      ex_title:'Work <span class="ac">History</span>',
+      j1_per:'Jan 2025 – Present', j1_role:'Support Engineer',
+      j1_b1:'Engineered diagnostics for complex system behaviors through extensive log analysis and error simulation within Docker environments.',
+      j1_b2:'Managed and deployed database dumps (Oracle/PostgreSQL) for Level 2 troubleshooting and diagnostics.',
+      j1_b3:'Collaborated with global engineering teams for bug validation, testing potential fixes, and implementing solutions in Liferay DXP.',
+      j2_per:'Nov 2025 – Present', j2_role:'Lead Software Developer',
+      j2_b1:'Engineered a multi-instance orchestrator (SaaS) utilizing Python and CustomTkinter to streamline and automate operations.',
+      j2_b2:'Integrated browser extensions for seamless data synchronization and leveraged low-level APIs for advanced automation tasks.',
+      j3_per:'Feb 2026 – Present', j3_role:'Technical Founder',
+      j3_b1:'Provided specialized technical consulting focused on high-performance hardware, operating system optimization, and comprehensive systems maintenance in Recife.',
+      j3_b2:'Optimized custom setups to maximize performance using advanced BIOS and OS-level configurations.',
+      j4_per:'May 2023 – Oct 2024', j4_role:'Customer Support Analyst',
+      j4_b1:'Delivered direct technical support to clients, effectively addressing inquiries and resolving issues related to the Desk Manager System.',
+      j4_b2:'Authored and maintained comprehensive documentation and user manuals for the Knowledge Base, enhancing self-service resolution efficiency.',
+      j4_b3:'Coordinated with development teams to track and update technical tickets, improving issue resolution efficiency.',
+      sk_lbl:'03 — Skills',
+      sk_title:'Technical <span class="ac">Arsenal</span>',
+      sk_langs:'Languages', sk_fw:'Frameworks &amp; Tools', sk_infra:'Infrastructure &amp; Cloud', sk_db:'Databases',
+      ed_lbl:'04 — Education &amp; Certs',
+      ed_title:'Academic <span class="ac">Background</span>',
+      ed_higher:'Higher Education', ed1_deg:'ASc in Systems Analysis and Development',
+      ed1_per:'Expected: May 2027', ed_hs:'Secondary Education', ed2_deg:'High School',
+      ed2_per:'Completed: April 2021',
+      cert_t:'Certifications',
+      c1_n:'CDD 4.0 — Instituto Aliança (Java &amp; Python focus)', c1_p:'May 2022 – Dec 2022',
+      c2_n:'Java, Python &amp; SQL — ADM &amp; TEC', c2_p:'May 2022 – Dec 2022',
+      lang_t:'Languages',
+      l_pt:'Portuguese', l_pt_lv:'Native', l_en:'English', l_en_lv:'Advanced (C1)',
+      l_es:'Spanish', l_es_lv:'Basic',
+      prof_t:'Profile',
+      prof_p:'Linux power user (CachyOS/Arch), passionate about system optimization, database performance, and building automation tools. Currently pursuing a degree in Systems Analysis and Development while working as Support Engineer at Liferay.',
+      ct_title:"Let's Connect",
+      ct_sub:'Open to new opportunities, collaborations, and technical conversations.',
+      ct_email:'Email', ct_phone:'Phone',
+      ft:'Designed &amp; built with precision',
+    },
+    pt: {
+      nav_about:'Sobre', nav_exp:'Experiência', nav_skills:'Habilidades', nav_edu:'Formação', nav_contact:'Contato',
+      hero_hi:'Olá, sou', hero_r1:'Engenheiro de Suporte', hero_r2:'Desenvolvedor de Software',
+      hero_cta1:'Ver Experiência', hero_cta2:'Entre em Contato', scroll:'rolar',
+      ab_lbl:'01 — Sobre',
+      ab_title:'Quem Eu <span class="ac">Sou</span>',
+      st_yrs:'Anos de Experiência', st_cos:'Empresas', st_eng:'Nível de Inglês',
+      ab_p1:'Engenheiro de Suporte e Desenvolvedor de Software com sólida experiência na resolução de problemas complexos (Troubleshooting), análise de dados e otimização de sistemas. Especialista em diagnosticar falhas em ambientes de banco de dados (Oracle, PostgreSQL, MySQL) e no desenvolvimento de ferramentas de automação para aumentar a eficiência operacional.',
+      ab_p2:'Dedicado a fornecer suporte técnico de excelência, gerenciar otimizações de infraestrutura e arquitetar soluções robustas de software. Power user Linux (CachyOS/Arch) com expertise profunda em configurações a nível de sistema e otimização de hardware.',
+      sk_comm:'Comunicação Eficaz', sk_anal:'Pensamento Analítico', sk_prob:'Resolução de Problemas',
+      sk_team:'Trabalho em Equipe', sk_pro:'Proatividade', sk_det:'Atenção aos Detalhes',
+      ex_lbl:'02 — Experiência',
+      ex_title:'Histórico <span class="ac">Profissional</span>',
+      j1_per:'Jan 2025 – Atual', j1_role:'Support Engineer',
+      j1_b1:'Diagnostiquei comportamentos complexos do sistema através de análise profunda de logs e simulação de erros em ambientes Docker.',
+      j1_b2:'Gerenciei dumps de bancos de dados (Oracle/PostgreSQL) para troubleshooting avançado de Nível 2.',
+      j1_b3:'Colaborei ativamente com times de engenharia globais para a validação de bugs, testes de correções e implementação de soluções no Liferay DXP.',
+      j2_per:'Nov 2025 – Atual', j2_role:'Lead Software Developer',
+      j2_b1:'Arquitetei e desenvolvi um orquestrador multi-instância (SaaS) utilizando Python e CustomTkinter para otimizar operações.',
+      j2_b2:'Integrei extensões de navegador para sincronização de dados e utilizei APIs de baixo nível para automação de tarefas.',
+      j3_per:'Fev 2026 – Atual', j3_role:'Technical Founder',
+      j3_b1:'Forneci consultoria técnica especializada em hardware de alta performance, otimização de sistemas operacionais e manutenção abrangente de sistemas em Recife.',
+      j3_b2:'Otimizei ambientes personalizados para maximizar a performance utilizando configurações avançadas de BIOS e sistema operacional.',
+      j4_per:'Mai 2023 – Out 2024', j4_role:'Analista de Suporte ao Cliente',
+      j4_b1:'Prestei suporte técnico direto a clientes, esclarecendo dúvidas e solucionando incidentes complexos relacionados ao sistema Desk Manager.',
+      j4_b2:'Criei e mantive documentações detalhadas e manuais para a Base de Conhecimento, aumentando a eficiência do autoatendimento.',
+      j4_b3:'Coordenei com as equipes de desenvolvimento o rastreamento e a atualização de chamados que exigiam intervenção técnica.',
+      sk_lbl:'03 — Habilidades',
+      sk_title:'Arsenal <span class="ac">Técnico</span>',
+      sk_langs:'Linguagens', sk_fw:'Frameworks &amp; Ferramentas', sk_infra:'Infraestrutura &amp; Cloud', sk_db:'Bancos de Dados',
+      ed_lbl:'04 — Formação &amp; Certificações',
+      ed_title:'Formação <span class="ac">Acadêmica</span>',
+      ed_higher:'Ensino Superior', ed1_deg:'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+      ed1_per:'Previsão: Maio 2027', ed_hs:'Ensino Médio', ed2_deg:'Ensino Médio',
+      ed2_per:'Concluído: Abril 2021',
+      cert_t:'Certificações',
+      c1_n:'CDD 4.0 — Instituto Aliança (Foco em Java &amp; Python)', c1_p:'Mai 2022 – Dez 2022',
+      c2_n:'Java, Python &amp; SQL — ADM &amp; TEC', c2_p:'Mai 2022 – Dez 2022',
+      lang_t:'Idiomas',
+      l_pt:'Português', l_pt_lv:'Nativo', l_en:'Inglês', l_en_lv:'Avançado (C1)',
+      l_es:'Espanhol', l_es_lv:'Básico',
+      prof_t:'Perfil',
+      prof_p:'Power user Linux (CachyOS/Arch), apaixonado por otimização de sistemas, performance de bancos de dados e desenvolvimento de ferramentas de automação. Cursando Análise e Desenvolvimento de Sistemas enquanto atua como Support Engineer na Liferay.',
+      ct_title:'Vamos Conversar',
+      ct_sub:'Aberto a novas oportunidades, colaborações e conversas técnicas.',
+      ct_email:'E-mail', ct_phone:'Telefone',
+      ft:'Projetado &amp; construído com precisão',
+    }
+  };
+
+  /* keys that need innerHTML (contain <span>) */
+  const HTML_TITLES = {
+    ab_title:  '#ab-title',
+    ex_title:  '#ex-title',
+    sk_title:  '#sk-title',
+    ed_title:  '#ed-title',
+  };
+
+  let lang = 'en';
+
+  function setLang(l) {
+    if (l === lang) return;
+    lang = l;
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === l));
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (T[l][k] !== undefined) el.innerHTML = T[l][k];
+    });
+
+    Object.entries(HTML_TITLES).forEach(([k, sel]) => {
+      const el = document.querySelector(sel);
+      if (el && T[l][k]) el.innerHTML = T[l][k];
+    });
+
+    document.body.classList.remove('lang-fade');
+    void document.body.offsetWidth;
+    document.body.classList.add('lang-fade');
+  }
+
+  /* ── Nav scroll ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+  /* ── Section reveal ── */
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('reveal'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('section').forEach(s => secObs.observe(s));
+
+  /* ── Card stagger ── */
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), +e.target.dataset.d || 0);
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.job').forEach((el, i)        => { el.dataset.d = i * 90;  cardObs.observe(el); });
+  document.querySelectorAll('.sk-card, .edu-card').forEach((el, i) => { el.dataset.d = i * 70; cardObs.observe(el); });
+</script>
+</body>
+</html>
